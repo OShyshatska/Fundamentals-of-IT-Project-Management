@@ -46,6 +46,9 @@ input { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--l
 #found small mark { background: color-mix(in srgb, var(--mark) 45%, transparent); color: inherit; border-radius: 2px; }
 #count { margin: 8px 0 0; }
 .note { border: 1px solid color-mix(in srgb, var(--c-note) 28%, var(--line)); border-radius: 6px; background: color-mix(in srgb, var(--c-note) 4%, var(--bg)); padding: 10px 16px; }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 18px 0; }
+.downloads a { border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; text-decoration: none; background: var(--side-bg, var(--hover)); }
+.downloads a:hover { background: var(--hover); }
 .theme { float: right; width: 38px; height: 38px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
 .theme:hover { background: var(--hover); color: var(--text); }
 </style>
@@ -56,6 +59,7 @@ input { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--l
 <h1>Основи управління ІТ-проєктами</h1>
 <p class="authors">О. Шишацька, кафедра теорії та технології програмування<br>Створено за допомогою Claude Opus 5.6</p>
 <p>Підручник для занять і самостійної роботи. У кожній лекції п'ять розділів: моделі, фреймворки, інструменти, штучний інтелект і крок стартапу. Розрахунки показано на навчальному проєкті «Бібліотека», а вдома ви робите їх на проєкті своєї команди.</p>
+<p class="downloads"><a href="druk/pidruchnyk.pdf">Повний підручник для друку (PDF)</a> <span class="small">4,3 МБ · Версія 1.0 · 2026/2027</span></p>
 <p class="note"><b>Заголовок звичайним шрифтом</b> означає основний матеріал, потрібний усім. <b><i>Заголовок курсивом</i></b> означає неосновний: поглиблення теми або довідку, до якої звертаються за потреби.</p>
 <p class="note" style="background: var(--case-bg); border-color: var(--case-line)">У тонкій рамці з окремим тлом розібрано наскрізний кейс «Бібліотека». У таблицях, де кейсу стосується лише частина, рожевим виділено його стовпець.</p>
 <h2><label for="q">Пошук у підручнику</label></h2>
