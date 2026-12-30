@@ -271,7 +271,7 @@ root.querySelectorAll('input[type=checkbox]').forEach((cb, i) => {
 
 // бічний зміст: усі розділи книги, у поточному — його підрозділи
 const heads = [...root.querySelectorAll("h2, h3")];
-const LINKS = {"slides": "slaidy/lekciia-1.pdf", "print": null, "version": "", "sections": {}};
+const LINKS = {"slides": "slaidy/lekciia-1.pdf", "print": "druk/lekciia-1.pdf", "version": "Версія 1.0 · 2026/2027", "sections": {"1.1": {"page": 4, "label": "Слайди 4, 5"}, "1.2": {"page": 6, "label": "Слайди 6, 7"}, "1.3": {"page": 8, "label": "Слайди 8–10"}, "1.5": {"page": 11, "label": "Слайди 11, 12"}, "1.6": {"page": 13, "label": "Слайд 13"}, "2.3": {"page": 14, "label": "Слайд 14"}, "2.4": {"page": 15, "label": "Слайд 15"}, "1.7": {"page": 16, "label": "Слайд 16"}, "2.6": {"page": 17, "label": "Слайд 17"}, "2.5": {"page": 18, "label": "Слайд 18"}, "2.10": {"page": 19, "label": "Слайд 19"}, "3.3": {"page": 20, "label": "Слайд 20"}, "4.3": {"page": 21, "label": "Слайд 21"}, "4.7": {"page": 22, "label": "Слайд 22"}, "2.9": {"page": 23, "label": "Слайд 23"}, "5.2": {"page": 24, "label": "Слайд 24"}}};
 if (LINKS.slides || LINKS.print) root.querySelector("h1").insertAdjacentHTML("afterend", `<p class="downloads">`
   + (LINKS.slides ? `<a href="${LINKS.slides}" target="_blank">Слайди (PDF)</a>` : "") + (LINKS.print ? `<a href="${LINKS.print}" target="_blank">Лекція для друку (PDF)</a>` : "")
   + (LINKS.version ? `<span>${LINKS.version}</span>` : "") + `</p>`);
