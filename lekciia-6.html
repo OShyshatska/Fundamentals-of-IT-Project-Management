@@ -88,6 +88,11 @@ main li.src-hit { background: color-mix(in srgb, var(--mark) 22%, transparent); 
 .case td { background: var(--case-bg); }
 .case th { background: var(--case-head); }
 .case pre { background: var(--bg); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 15px; color: var(--muted); }
+.downloads a { border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; text-decoration: none; background: var(--side-bg); }
+.downloads a:hover { background: var(--hover); }
+.slides-ref { margin: -8px 0 12px; font-size: 14px; }
+@media print { .downloads, .slides-ref { display: none; } }
 td.in-case { background: var(--case-bg); } th.in-case { background: var(--case-head); }
 .gantt { border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin: 18px 0; overflow-x: auto; }
 .gantt svg { display: block; min-width: 620px; width: 100%; user-select: text; height: auto; font-family: "PT Sans", sans-serif; }
@@ -266,12 +271,20 @@ root.querySelectorAll('input[type=checkbox]').forEach((cb, i) => {
 
 // бічний зміст: усі розділи книги, у поточному — його підрозділи
 const heads = [...root.querySelectorAll("h2, h3")];
+const LINKS = {"slides": "slaidy/lekciia-6.pdf", "print": null, "version": "", "sections": {}};
+if (LINKS.slides || LINKS.print) root.querySelector("h1").insertAdjacentHTML("afterend", `<p class="downloads">`
+  + (LINKS.slides ? `<a href="${LINKS.slides}" target="_blank">Слайди (PDF)</a>` : "") + (LINKS.print ? `<a href="${LINKS.print}" target="_blank">Лекція для друку (PDF)</a>` : "")
+  + (LINKS.version ? `<span>${LINKS.version}</span>` : "") + `</p>`);
 // сталий якір із назви; те саме правило — у build.py (slug)
 const headSlug = t => { return t.toLowerCase().replace(/[^\p{L}\p{N}_]+/gu, "-").replace(/^-+|-+$/g, ""); };
 heads.forEach((h, i) => {
   const slug = headSlug(h.textContent.trim());
   h.id = "s" + i;
-  h.innerHTML = `<span id="${slug}"></span><a class="anchor" href="#s${i}">${h.innerHTML}</a>`;
+  // коротка стала адреса пункту: …lekciia-4.html#1.4 (саме її надруковано в підручнику)
+  const no = (h.textContent.match(/^(\d+\.\d+)\./) || [])[1];
+  h.innerHTML = `<span id="${slug}"></span>${no ? `<span id="${no}"></span>` : ""}<a class="anchor" href="#${no || "s" + i}">${h.innerHTML}</a>`;
+  const sl = no && LINKS.slides && LINKS.sections[no];
+  if (sl) h.insertAdjacentHTML("afterend", `<p class="slides-ref"><a href="${LINKS.slides}#page=${sl.page}" target="_blank">${sl.label}</a></p>`);
 });
 // текст малює скрипт, тож до якоря з адреси прокручуємо вже після цього
 // (і ще раз, коли довантажаться шрифти й сторінка, якщо читач сам не почав гортати)
