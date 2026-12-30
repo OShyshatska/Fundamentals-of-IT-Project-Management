@@ -10,4 +10,4 @@
 
 ## Сторонні складники
 
-У теці `assets` лежать: [marked](https://github.com/markedjs/marked) (MIT), [highlight.js](https://github.com/highlightjs/highlight.js) (BSD-3-Clause), [Mermaid](https://github.com/mermaid-js/mermaid) (MIT), шрифти PT Sans, PT Serif і PT Mono (SIL Open Font License).
+У теці `assets` лежать: [marked](https://github.com/markedjs/marked) (MIT), [highlight.js](https://github.com/highlightjs/highlight.js) (BSD-3-Clause), шрифти PT Sans, PT Serif і PT Mono (SIL Open Font License).
