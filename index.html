@@ -17,9 +17,11 @@
   --c-tip: #5b6b8c; --c-example: #5b6b8c; --c-note: #5b6b8c;
   --haskell: #7a68a8; --prolog: #c45f2c; --java: #3471b8;
   --side-w: 300px;
+  color-scheme: light; scrollbar-color: #b9c0cd transparent;
 }
 [data-theme="dark"] {
-  --case-bg: #2f2930; --case-head: #40343a; --case-line: #7a5c63;
+  color-scheme: dark; scrollbar-color: #4a5468 transparent;
+  --case-bg: #252b38; --case-head: #2e3545; --case-line: #4a5670;
   --bg: #1f2430; --side-bg: #1a1f29; --text: #dfe3ea; --muted: #9aa3b5; --line: #323a4a;
   --accent: #b9c6e0; --link: #8fb0f5; --mark: #7f93b8; --hover: #283041;
   --code-bg: #262c39; --inline-bg: #2b3240;
@@ -55,7 +57,7 @@ input { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--l
 <p class="authors">О. Шишацька, кафедра теорії та технології програмування<br>Створено за допомогою Claude Opus 5.6</p>
 <p>Підручник для занять і самостійної роботи. У кожній лекції п'ять розділів: моделі, фреймворки, інструменти, штучний інтелект і крок стартапу. Розрахунки показано на навчальному проєкті «Бібліотека», а вдома ви робите їх на проєкті своєї команди.</p>
 <p class="note"><b>Заголовок звичайним шрифтом</b> означає основний матеріал, потрібний усім. <b><i>Заголовок курсивом</i></b> означає неосновний: поглиблення теми або довідку, до якої звертаються за потреби.</p>
-<p class="note" style="background: var(--case-bg); border-color: var(--case-line)">У тонкій рамці на світлому рожевому тлі розібрано наскрізний кейс «Бібліотека». У таблицях, де кейсу стосується лише частина, рожевим виділено його стовпець.</p>
+<p class="note" style="background: var(--case-bg); border-color: var(--case-line)">У тонкій рамці з окремим тлом розібрано наскрізний кейс «Бібліотека». У таблицях, де кейсу стосується лише частина, рожевим виділено його стовпець.</p>
 <h2><label for="q">Пошук у підручнику</label></h2>
 <input id="q" type="search" placeholder="Наприклад: критичний шлях" autocomplete="off">
 <p class="small" id="count" role="status"></p>
