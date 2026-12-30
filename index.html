@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Електронний підручник з управління ІТ-проєктами: моделі, фреймворки, інструменти, штучний інтелект, стартап.">
+<meta name="author" content="О. Шишацька">
+<title>Основи управління ІТ-проєктами</title>
+<link href="assets/fonts.local.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff; --side-bg: #f5f6f8; --text: #222733; --muted: #6b7280; --line: #e4e6eb;
+  --accent: #34405a; --link: #3b63b8; --mark: #8fa3c7; --hover: #eceef3;
+  --code-bg: #f6f7f9; --inline-bg: #eef0f3;
+  --c-abstract: #5b6b8c; --c-question: #5b6b8c; --c-success: #5b6b8c; --c-warning: #b0731c;
+  --c-tip: #5b6b8c; --c-example: #5b6b8c; --c-note: #5b6b8c;
+  --haskell: #7a68a8; --prolog: #c45f2c; --java: #3471b8;
+  --side-w: 300px;
+}
+[data-theme="dark"] {
+  --bg: #1f2430; --side-bg: #1a1f29; --text: #dfe3ea; --muted: #9aa3b5; --line: #323a4a;
+  --accent: #b9c6e0; --link: #8fb0f5; --mark: #7f93b8; --hover: #283041;
+  --code-bg: #262c39; --inline-bg: #2b3240;
+  --c-abstract: #a3b3d1; --c-question: #a3b3d1; --c-success: #a3b3d1; --c-warning: #e0b35a;
+  --c-tip: #a3b3d1; --c-example: #a3b3d1; --c-note: #a3b3d1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "PT Sans", "Open Sans", system-ui, sans-serif; }
+main { max-width: 750px; margin: 0 auto; padding: 48px 24px 80px; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 14px; color: var(--accent); }
+h2 { font-size: 1.15rem; margin: 34px 0 6px; color: var(--accent); }
+p { margin: 0 0 12px; }
+a { color: var(--link); }
+.authors, .small { color: var(--muted); }
+ol { list-style: none; margin: 0; padding: 0; }
+li a { display: flex; gap: 10px; padding: 8px 10px; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+li a:hover, li a:focus-visible { background: var(--hover); color: var(--link); }
+.num { color: var(--muted); min-width: 1.6em; }
+li b { display: block; font-weight: 400; }
+li small { display: block; font-size: .85em; line-height: 1.4; color: var(--muted); }
+input { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+#found small mark { background: color-mix(in srgb, var(--mark) 45%, transparent); color: inherit; border-radius: 2px; }
+#count { margin: 8px 0 0; }
+.note { border: 1px solid color-mix(in srgb, var(--c-note) 28%, var(--line)); border-radius: 6px; background: color-mix(in srgb, var(--c-note) 4%, var(--bg)); padding: 10px 16px; }
+.theme { float: right; width: 38px; height: 38px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+.theme:hover { background: var(--hover); color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+<button class="theme" id="theme" title="Світла або темна тема" aria-label="Світла або темна тема">◐</button>
+<h1>Основи управління ІТ-проєктами</h1>
+<p class="authors">О. Шишацька, кафедра теорії та технології програмування<br>Створено за допомогою Claude Opus 5.6</p>
+<p>Підручник для занять і самостійної роботи. У кожній лекції п'ять розділів: моделі, фреймворки, інструменти, штучний інтелект і крок стартапу. Розрахунки показано на навчальному проєкті «Бібліотека», а вдома ви робите їх на проєкті своєї команди.</p>
+<p class="note"><b>Заголовок звичайним шрифтом</b> означає основний матеріал, потрібний усім. <b><i>Заголовок курсивом</i></b> означає неосновний: поглиблення теми або довідку, до якої звертаються за потреби.</p>
+<h2><label for="q">Пошук у підручнику</label></h2>
+<input id="q" type="search" placeholder="Наприклад: критичний шлях" autocomplete="off">
+<p class="small" id="count" role="status"></p>
+<ol id="found"></ol>
+<h2>Лекції</h2>
+<ol>
+<li><a href="lekciia-1.html"><span class="num">1</span><span><b>Сутність проєкту. Проєкт як система. Життєвий цикл</b><small>Проєкт, стейкхолдери, статут, перша гіпотеза</small></span></a></li>
+<li><a href="lekciia-2.html"><span class="num">2</span><span><b>Міжнародні стандарти. Організаційні структури. Методології. Вимоги й технічне завдання</b><small>Структури, вибір підходу, вимоги й технічне завдання</small></span></a></li>
+<li><a href="lekciia-3.html"><span class="num">3</span><span><b>Гнучке управління: Scrum, Kanban, беклог, обсяг MVP</b><small>Потік роботи, спринти, дошка, пріоритети</small></span></a></li>
+<li><a href="lekciia-4.html"><span class="num">4</span><span><b>Декомпозиція робіт. Управління командою проєкту</b><small>WBS, критичний шлях, PERT, кошторис, RACI, Git</small></span></a></li>
+<li><a href="lekciia-5.html"><span class="num">5</span><span><b>Моніторинг та ризики проєкту. Технічний борг</b><small>Освоєний обсяг, прогнози, реєстр ризиків</small></span></a></li>
+<li><a href="lekciia-6.html"><span class="num">6</span><span><b>Якість проєкту. План контролю якості. Метрики успіху</b><small>Тести, дефекти, контрольна карта, рішення про випуск</small></span></a></li>
+<li><a href="lekciia-7.html"><span class="num">7</span><span><b>Документація проєкту. Конфігурації та версії. Закриття проєкту</b><small>Трасування, версії, приймання, винесені уроки</small></span></a></li>
+</ol>
+<h2>Довідка</h2>
+<ol>
+<li><a href="slovnyk.html"><span class="num"></span><span><b>Словник термінів</b><small>Термінів: 107, українською та англійською</small></span></a></li>
+</ol>
+</main>
+<script src="assets/search.js"></script>
+<script>
+const doc = document.documentElement;
+doc.dataset.theme = localStorage.getItem("opp:theme") || "light";
+document.getElementById("theme").onclick = () => {
+  doc.dataset.theme = doc.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("opp:theme", doc.dataset.theme);
+};
+const q = document.getElementById("q"), found = document.getElementById("found"), count = document.getElementById("count");
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+q.oninput = () => {
+  const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  found.innerHTML = count.textContent = "";
+  if (q.value.trim().length < 2) return;
+  const hits = [];
+  for (const [n, title, id, text] of INDEX) {
+    const t = title.toLowerCase(), x = text.toLowerCase();
+    if (!words.every(w => t.includes(w) || x.includes(w))) continue;
+    const phrase = words.join(" ");
+    hits.push({ n, title, id, text, score: (t.includes(phrase) ? 4 : 0) + (x.includes(phrase) ? 2 : 0) + (words.every(w => t.includes(w)) ? 1 : 0) });
+  }
+  hits.sort((a, b) => b.score - a.score || a.n - b.n);
+  count.textContent = !hits.length ? "Нічого не знайдено. Спробуйте початок слова, наприклад «ризик»."
+    : "Знайдено пунктів: " + hits.length + (hits.length > 20 ? ". Показано перші 20" : "");
+  for (const h of hits.slice(0, 20)) {
+    const low = h.text.toLowerCase(), w = low.includes(words.join(" ")) ? words.join(" ") : words.find(v => low.includes(v)) || "";
+    const at = w ? low.indexOf(w) : 0, from = Math.max(0, at - 50);
+    const cut = (from ? "…" : "") + esc(h.text.slice(from, at)) + (w ? "<mark>" + esc(h.text.slice(at, at + w.length)) + "</mark>" : "") + esc(h.text.slice(at + w.length, at + 90)) + "…";
+    found.insertAdjacentHTML("beforeend", `<li><a href="lekciia-${h.n}.html#${h.id}"><span class="num">${h.n}</span><span><b>${esc(h.title)}</b><small>${cut}</small></span></a></li>`);
+  }
+};
+</script>
+</body>
+</html>
