@@ -9,6 +9,7 @@
 <link href="assets/fonts.local.css" rel="stylesheet">
 <style>
 :root {
+  --case-bg: #fdf9f9; --case-head: #f8eeef; --case-line: #d4b0b4;
   --bg: #ffffff; --side-bg: #f5f6f8; --text: #222733; --muted: #6b7280; --line: #e4e6eb;
   --accent: #34405a; --link: #3b63b8; --mark: #8fa3c7; --hover: #eceef3;
   --code-bg: #f6f7f9; --inline-bg: #eef0f3;
@@ -18,6 +19,7 @@
   --side-w: 300px;
 }
 [data-theme="dark"] {
+  --case-bg: #2f2930; --case-head: #40343a; --case-line: #7a5c63;
   --bg: #1f2430; --side-bg: #1a1f29; --text: #dfe3ea; --muted: #9aa3b5; --line: #323a4a;
   --accent: #b9c6e0; --link: #8fb0f5; --mark: #7f93b8; --hover: #283041;
   --code-bg: #262c39; --inline-bg: #2b3240;
@@ -53,6 +55,7 @@ input { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--l
 <p class="authors">О. Шишацька, кафедра теорії та технології програмування<br>Створено за допомогою Claude Opus 5.6</p>
 <p>Підручник для занять і самостійної роботи. У кожній лекції п'ять розділів: моделі, фреймворки, інструменти, штучний інтелект і крок стартапу. Розрахунки показано на навчальному проєкті «Бібліотека», а вдома ви робите їх на проєкті своєї команди.</p>
 <p class="note"><b>Заголовок звичайним шрифтом</b> означає основний матеріал, потрібний усім. <b><i>Заголовок курсивом</i></b> означає неосновний: поглиблення теми або довідку, до якої звертаються за потреби.</p>
+<p class="note" style="background: var(--case-bg); border-color: var(--case-line)">У тонкій рамці на світлому рожевому тлі розібрано наскрізний кейс «Бібліотека». У таблицях, де кейсу стосується лише частина, рожевим виділено його стовпець.</p>
 <h2><label for="q">Пошук у підручнику</label></h2>
 <input id="q" type="search" placeholder="Наприклад: критичний шлях" autocomplete="off">
 <p class="small" id="count" role="status"></p>

@@ -10,6 +10,7 @@
 <style>
 /* Розкладка в дусі mdBook / Rust Book (Brown); світла палітра «сіро-синя» */
 :root {
+  --case-bg: #fdf9f9; --case-head: #f8eeef; --case-line: #d4b0b4;
   --bg: #ffffff; --side-bg: #f5f6f8; --text: #222733; --muted: #6b7280; --line: #e4e6eb;
   --accent: #34405a; --link: #3b63b8; --mark: #8fa3c7; --hover: #eceef3;
   --code-bg: #f6f7f9; --inline-bg: #eef0f3;
@@ -19,6 +20,7 @@
   --side-w: 300px;
 }
 [data-theme="dark"] {
+  --case-bg: #2f2930; --case-head: #40343a; --case-line: #7a5c63;
   --bg: #1f2430; --side-bg: #1a1f29; --text: #dfe3ea; --muted: #9aa3b5; --line: #323a4a;
   --accent: #b9c6e0; --link: #8fb0f5; --mark: #7f93b8; --hover: #283041;
   --code-bg: #262c39; --inline-bg: #2b3240;
@@ -80,6 +82,11 @@ main td code { white-space: nowrap; }
 .sidebar a.extra { font-style: italic; }
 main :is(h2, h3) span[id], main li[id] { scroll-margin-top: 70px; }
 main li.src-hit { background: color-mix(in srgb, var(--mark) 22%, transparent); border-radius: 4px; }
+.case { margin: 22px 0; padding: 4px 20px; border: 1px solid var(--case-line); border-radius: 8px; background: var(--case-bg); }
+.case td { background: var(--case-bg); }
+.case th { background: var(--case-head); }
+.case pre { background: var(--bg); }
+td.in-case { background: var(--case-bg); } th.in-case { background: var(--case-head); }
 .gantt { border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin: 18px 0; overflow-x: auto; }
 .gantt svg { display: block; min-width: 620px; width: 100%; user-select: text; height: auto; font-family: "PT Sans", sans-serif; }
 a { color: var(--link); text-decoration: none; }
@@ -186,6 +193,14 @@ const root = document.getElementById("content");
 root.innerHTML = marked.parse(MD, { gfm: true });
 
 // callout-и Obsidian: > [!type]± Заголовок
+// кейс «Бібліотека»: у мішаних таблицях підсвічуємо лише стовпець із кейсом
+root.querySelectorAll("table").forEach(t => {
+  let cols = [...t.rows[0].cells].map((c, i) => /кейс|«Бібліотек/i.test(c.textContent) && !/розбирали|рахували/i.test(c.textContent) ? i : -1).filter(i => i >= 0), p = t.previousSibling;
+  while (p && p.nodeType === 3 && !p.data.trim()) p = p.previousSibling;
+  const m = p && p.nodeType === 8 && p.data.match(/кейс: (\d)/);
+  if (m) cols = [m[1] - 1];
+  if (!t.closest(".case")) cols.forEach(i => [...t.rows].forEach(r => r.cells[i].classList.add("in-case")));
+});
 root.querySelectorAll("blockquote").forEach(bq => {
   const p = bq.firstElementChild;
   if (!p || p.tagName !== "P") return;
@@ -374,7 +389,7 @@ function find(text) {
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(n => {
     let i, node = n;
-    while ((i = node.textContent.replace(/\u00a0/g, " ").toLowerCase().indexOf(low)) >= 0) {
+    while ((i = node.textContent.replace(/\u00a0/g, " ").replace(/\u2011/g, "-").toLowerCase().indexOf(low)) >= 0) {
       const hit = node.splitText(i);
       node = hit.splitText(text.length);
       const mk = document.createElement("mark");
